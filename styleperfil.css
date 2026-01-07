@@ -1,0 +1,441 @@
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    font-family: 'Inter', Arial, sans-serif;
+    
+    /* PROPIEDADES DEL FONDO */
+    background-image: url('./aseets/background.jpg');
+    background-size: cover;      
+    background-position: center; 
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+/* ---  Header --- */
+header {
+    background-color: #000000;
+    color: #ffffff;
+}
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    max-width: auto; 
+    margin: 0 auto;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    
+    /* CORRECCIÓN PARA EL LOGO COMO ENLACE */
+    text-decoration: none; 
+    color: #ffffff;        
+    
+    cursor: pointer;       
+    transition: opacity 0.3s ease;
+}
+.logo:hover {
+    opacity: 0.8; 
+}
+.logo-img {
+    height: 50px;
+    width: auto;
+}
+
+.logo h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.main-nav {
+    flex-grow: 1; 
+}
+
+.main-nav ul {
+    list-style: none;
+    margin-right: 50px;
+    padding: 0;
+    display: flex;
+    gap: 25px;
+    justify-content: right; 
+}
+
+.main-nav a {
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 10px 15px;
+    transition: color 0.3s ease;
+}
+
+.main-nav a:hover {
+    color: #76c838;
+}
+
+.user-area {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.login-button {
+    background-color: #76c838;
+    color: #FFFFFF;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 14px;
+    transition: background-color 0.3s ease;
+}
+
+.login-button:hover {
+    background-color: #ffffff;
+    color: #76c838;
+}
+
+/* --- Estilos del Dropdown de Autenticación --- */
+
+.auth-dropdown {
+    position: relative;
+}
+
+.auth-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 180px;
+    background-color: #2d2d2d;
+    border: 1px solid #444;
+    border-radius: 10px;
+    padding: 10px;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+}
+
+.auth-dropdown-menu.show {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.auth-dropdown-menu a {
+    display: block; 
+    color: #f0f0f0;
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.auth-dropdown-menu a:hover {
+    background-color: #76c838; 
+    color: #FFFFFF;
+}
+
+/* --- Main / Perfil --- */
+
+h2 {
+    text-align: center;
+    color: #000000;
+    font-size: 58px;
+    font-weight: bold;
+    margin-top: 0;
+    margin-bottom: 25px;
+    width: 100%; /* Ocupa todo el ancho en el Flexbox padre */
+}
+
+/* Contenedor principal de perfil (#uno) */
+.general{
+    background-color: #a0a0a0;
+    width: 1250px;
+    border: #000000 solid 5px;
+    border-radius: 10px;
+    
+    /* CENTRADO HORIZONTAL */
+    margin: 20px auto; 
+    max-width: 95%; 
+    
+    /* FLEXBOX para organizar el contenido (h2 + perfil-contenido-flex) */
+    display: flex; 
+    flex-direction: column; /* Apila h2 y el contenido en columnas */
+    align-items: center; /* Centra el contenido horizontalmente */
+    padding: 20px;
+}
+
+/* Contenedor que pone Imagen y Datos LADO A LADO */
+.perfil-contenido-flex {
+    display: flex;
+    justify-content: center; /* Centra las columnas de imagen y datos */
+    gap: 30px;
+    width: 100%;
+    flex-wrap: wrap; /* Para responsividad */
+    padding: 0 20px 20px 20px;
+}
+
+/* Sección de Imagen (#dos) */
+#dos.imagenes {
+    /* Estilos originales adaptados */
+    background-color: #FFFFFF;
+    width: 400px; 
+    height: 400px;
+    margin: 0; 
+    display: flex;
+    text-align: center;
+    flex-basis: 35%; 
+    min-width: 250px;
+    justify-content: center;
+    align-items: center;
+    border: #000000 solid 2px;
+    border-radius: 10px;
+}
+
+#dos.imagenes img{
+    width: 90%;
+    height: 90%;
+    object-fit: contain; /* Asegura que la imagen se vea completa */
+}
+
+/* Sección de Datos (Formulario) */
+.perfil-datos {
+    flex-basis: 60%; 
+    max-width: 60%;
+    padding: 25px;
+    border: #000000 2px solid;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+}
+
+.inputs-container {
+    flex-grow: 1;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+    color: #000000;
+}
+
+/* Estilo para los inputs de datos de perfil */
+.perfil-datos input {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #f0f0f0; 
+    color: #333;
+    height: 35px; /* Altura estándar */
+}
+
+/* Estilos para alinear el botón de edición a la derecha */
+.boton-derecha {
+    width: 100%;
+    text-align: right; /* ALINEACIÓN CLAVE */
+    margin-top: 10px;
+}
+
+/* --- Footer --- */
+.pie-de-pagina {
+    width: 100%;
+    color: #FFFFFF;
+}
+
+.fondo-footer-negro {
+    background-color: #000000; 
+    width: 100%;
+    padding: 60px 40px; 
+}
+
+.contenido-footer-centrado {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px; 
+    max-width: 1300px;
+    margin: 0 auto;    
+}
+
+.columna-info {
+    flex-basis: 35%; 
+    max-width: 35%;
+}
+
+.logo-footer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.logo-footer img {
+    height: 40px;
+}
+
+.logo-footer h2 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.columna-info p {
+    color: #a0a0a0;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.redes-sociales {
+    display: flex;
+    gap: 20px;
+}
+
+.redes-sociales a img {
+    height: 24px;
+    width: 24px;
+    filter: grayscale(1) opacity(0.6);
+    transition: all 0.3s ease;
+}
+
+.redes-sociales a:hover img {
+    filter: grayscale(0) opacity(1);
+    transform: scale(1.1);
+}
+
+.contenedor-enlaces-footer {
+    display: flex;
+    gap: 60px;
+    flex-grow: 1;
+    justify-content: space-around;
+}
+
+.columna-enlaces h3 {
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 25px;
+    color: #FFFFFF;
+}
+
+.columna-enlaces h3.subrayado {
+    text-decoration: underline; 
+    text-underline-offset: 5px;
+}
+
+.columna-enlaces ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.columna-enlaces li {
+    margin-bottom: 15px;
+}
+
+.columna-enlaces a {
+    color: #a0a0a0;
+    text-decoration: none;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+.columna-enlaces a:hover {
+    color: #FFFFFF;
+    text-decoration: underline;
+}
+
+/* --- Media Queries (Ajustes de Responsividad) --- */
+
+@media (max-width: 992px) {
+    .top-bar {
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .perfil-contenido-flex {
+        flex-direction: column; /* Apila imagen y datos en vertical */
+        align-items: center;
+    }
+    
+    .perfil-datos,
+    #dos.imagenes {
+        max-width: 90%; /* Ajuste para ocupar más ancho en pantallas medianas */
+        flex-basis: 100%;
+        margin-bottom: 30px;
+    }
+    
+    .user-area {
+        justify-content: center;
+    }
+
+    .contenido-footer-centrado {
+        flex-direction: column;
+        align-items: center;
+        gap: 50px;
+    }
+    
+    .columna-info {
+        max-width: 80%;
+        text-align: center;
+    }
+    
+    .logo-footer,
+    .redes-sociales {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-nav ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+    
+    .user-area {
+        flex-direction: column;
+        gap: 15px;
+        width: 80%;
+        align-items: stretch;
+    }
+    
+    .perfil-datos,
+    #dos.imagenes {
+        max-width: 100%;
+    }
+    
+    .contenedor-enlaces-footer {
+        flex-direction: column;
+        align-items: center;
+        gap: 40px;
+    }
+    
+    .columna-enlaces {
+        text-align: center;
+    }
+    
+    .columna-info {
+        max-width: 100%;
+    }
+
+    
+    .perfil {
+        padding-left: 15px; /* Ajuste para móviles */
+        padding-right: 15px;
+    }
+}
